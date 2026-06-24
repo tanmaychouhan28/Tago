@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>TaGo — Premium Men's Shirts</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Jost:wght@200;300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Jost', sans-serif; overflow-x: hidden; background: #fff; }
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-track { background: #0A0A0A; }
+  ::-webkit-scrollbar-thumb { background: #0B3D2E; border-radius: 2px; }
+
+  /* NAV */
+  #navbar {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+    padding: 0 60px; transition: all 0.5s ease;
+  }
+  #navbar.scrolled {
+    background: rgba(255,255,255,0.96);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid rgba(11,61,46,0.08);
+  }
+  .nav-inner {
+    max-width: 1400px; margin: 0 auto;
+    display: flex; align-items: center; justify-content: space-between; height: 72px;
+  }
+  .nav-logo { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+  .nav-logo-box {
+    width: 32px; height: 32px; background: #0B3D2E; border-radius: 2px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .nav-logo-box span { color: #fff; font-family: 'Playfair Display', serif; font-size: 14px; font-weight: 700; }
+  .nav-brand { font-family: 'Playfair Display', serif; font-size: 22px; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; transition: color 0.4s; color: #fff; }
+  #navbar.scrolled .nav-brand { color: #0A0A0A; }
+  .nav-links { display: flex; gap: 40px; align-items: center; }
+  .nav-links a { font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; text-decoration: none; font-family: 'Cormorant Garamond', serif; font-weight: 600; transition: color 0.3s; color: rgba(255,255,255,0.85); }
+  #navbar.scrolled .nav-links a { color: #0A0A0A; }
+  .nav-links a.cta { color: #0B3D2E !important; border-bottom: 1px solid #0B3D2E; padding-bottom: 1px; }
+  .nav-cart svg { transition: stroke 0.4s; }
+  #navbar.scrolled .nav-cart svg { stroke: #0A0A0A; }
+
+  /* FADE IN */
+  .fade-in { opacity: 0; transform: translateY(40px); transition: opacity 0.9s ease, transform 0.9s ease; }
+  .fade-in.from-left { transform: translateX(40px); }
+  .fade-in.from-right { transform: translateX(-40px); }
+  .fade-in.visible { opacity: 1; transform: none; }
+
+  /* HERO */
+  #hero {
+    position: relative; height: 100vh; min-height: 700px; overflow: hidden;
+    background: #0B3D2E; display: flex; align-items: center;
+  }
+  .hero-overlay {
+    position: absolute; inset: 0;
+    background: radial-gradient(circle at 30% 50%, rgba(27,94,74,0.6) 0%, transparent 60%),
+                radial-gradient(circle at 80% 20%, rgba(168,195,176,0.1) 0%, transparent 40%);
+    z-index: 1;
+  }
+  .hero-line { position: absolute; width: 1px; top: 15%; height: 70%; background: linear-gradient(to bottom, transparent, rgba(168,195,176,0.3), transparent); z-index: 3; }
+  .hero-shirt-main { position: absolute; right: 6%; top: 50%; transform: translateY(-50%); opacity: 0; transition: opacity 1.5s ease 0.5s; z-index: 3; }
+  .hero-shirt-ghost { position: absolute; right: 20%; top: 50%; transform: translateY(-50%) scale(0.55); opacity: 0; transition: opacity 1.5s ease 0.8s; z-index: 2; }
+  .hero-shirt-main.show { opacity: 0.22; }
+  .hero-shirt-ghost.show { opacity: 0.09; }
+  .hero-content { position: relative; z-index: 10; max-width: 1400px; margin: 0 auto; padding: 0 60px; width: 100%; }
+  .hero-eyebrow { display: flex; align-items: center; gap: 16px; margin-bottom: 36px; opacity: 0; transform: translateY(20px); transition: all 0.8s ease 0.2s; }
+  .hero-eyebrow.show { opacity: 1; transform: none; }
+  .hero-line-dec { width: 40px; height: 1px; background: #A8C3B0; }
+  .hero-eyebrow span { font-size: 10px; letter-spacing: 0.35em; text-transform: uppercase; color: #A8C3B0; font-weight: 300; }
+  .hero-h1 { font-family: 'Playfair Display', serif; font-size: clamp(42px,5.5vw,80px); font-weight: 700; color: #fff; line-height: 1.1; letter-spacing: -0.01em; margin-bottom: 28px; opacity: 0; transform: translateY(30px); transition: all 1s ease 0.4s; }
+  .hero-h1.show { opacity: 1; transform: none; }
+  .hero-h1 em { font-style: italic; color: #A8C3B0; }
+  .hero-sub { font-family: 'Cormorant Garamond', serif; font-size: 20px; font-weight: 300; color: rgba(255,255,255,0.65); line-height: 1.7; margin-bottom: 52px; max-width: 480px; opacity: 0; transform: translateY(20px); transition: all 0.9s ease 0.7s; }
+  .hero-sub.show { opacity: 1; transform: none; }
+  .hero-ctas { display: flex; gap: 20px; align-items: center; opacity: 0; transform: translateY(20px); transition: all 0.9s ease 0.9s; }
+  .hero-ctas.show { opacity: 1; transform: none; }
+  .btn-primary { background: #fff; color: #0B3D2E; border: none; padding: 16px 44px; font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; font-family: 'Jost', sans-serif; font-weight: 500; cursor: pointer; transition: background 0.3s ease; }
+  .btn-primary:hover { background: #A8C3B0; }
+  .hero-link { font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(255,255,255,0.6); text-decoration: none; font-weight: 300; display: flex; align-items: center; gap: 10px; }
+  .hero-stats { position: absolute; bottom: 0; left: 60px; right: 60px; opacity: 0; transition: opacity 1s ease 1.2s; }
+  .hero-stats.show { opacity: 1; }
+  .stats-bar { display: flex; background: rgba(255,255,255,0.04); backdrop-filter: blur(20px); border: 1px solid rgba(168,195,176,0.15); border-radius: 2px; }
+  .stat-item { flex: 1; padding: 24px 32px; border-right: 1px solid rgba(168,195,176,0.1); text-align: center; }
+  .stat-item:last-child { border-right: none; }
+  .stat-val { font-family: 'Playfair Display', serif; font-size: 26px; font-weight: 700; color: #fff; margin-bottom: 6px; }
+  .stat-label { font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(168,195,176,0.7); }
+  .scroll-indicator { position: absolute; bottom: 36px; left: 50%; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 8px; z-index: 10; opacity: 0; transition: opacity 1s ease 1.5s; }
+  .scroll-indicator.show { opacity: 1; }
+  .scroll-indicator span { font-size: 9px; letter-spacing: 0.3em; text-transform: uppercase; color: rgba(168,195,176,0.5); }
+  .scroll-line { width: 1px; height: 40px; background: linear-gradient(to bottom, rgba(168,195,176,0.5), transparent); animation: scrollPulse 2s ease infinite; }
+  @keyframes scrollPulse { 0%,100%{opacity:0.4;transform:scaleY(1)} 50%{opacity:1;transform:scaleY(1.3)} }
+
+  /* SECTIONS */
+  section { padding: 120px 60px; }
+  .container { max-width: 1400px; margin: 0 auto; }
+  .section-eyebrow { display: flex; align-items: center; gap: 14px; margin-bottom: 20px; }
+  .section-eyebrow.center { justify-content: center; }
+  .eyebrow-line { width: 32px; height: 1px; background: #0B3D2E; }
+  .eyebrow-text { font-size: 10px; letter-spacing: 0.3em; text-transform: uppercase; color: #0B3D2E; font-weight: 500; }
+  .section-heading { font-family: 'Playfair Display', serif; font-size: clamp(34px,3.5vw,54px); font-weight: 700; color: #0A0A0A; letter-spacing: -0.02em; line-height: 1.15; }
+  .section-heading em { font-style: italic; color: #1B5E4A; }
+  .section-heading.white { color: #fff; }
+  .section-heading.center { text-align: center; }
+  .link-underline { font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: #0B3D2E; text-decoration: none; border-bottom: 1px solid #0B3D2E; padding-bottom: 2px; font-weight: 500; }
+
+  /* COLLECTION */
+  #collection { background: #F9F7F4; padding-top: 160px; }
+  .collection-header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 72px; }
+  .product-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px; }
+  .product-card { cursor: pointer; transition: transform 0.4s ease; }
+  .product-card:hover { transform: translateY(-8px); }
+  .product-image-wrap {
+    border-radius: 2px; padding: 40px 20px 20px;
+    display: flex; justify-content: center; align-items: center;
+    position: relative; overflow: hidden; height: 300px;
+    border: 1px solid rgba(0,0,0,0.04);
+    box-shadow: 0 8px 30px rgba(0,0,0,0.06);
+    transition: box-shadow 0.4s ease;
+  }
+  .product-card:hover .product-image-wrap { box-shadow: 0 24px 60px rgba(11,61,46,0.12); }
+  .product-tag { position: absolute; top: 16px; left: 16px; background: #0B3D2E; color: #fff; font-size: 9px; letter-spacing: 0.25em; padding: 5px 10px; font-weight: 500; text-transform: uppercase; }
+  .product-wish { position: absolute; top: 16px; right: 16px; width: 32px; height: 32px; border: 1px solid rgba(11,61,46,0.15); border-radius: 50%; display: flex; align-items: center; justify-content: center; background: rgba(255,255,255,0.8); opacity: 0; transition: opacity 0.3s; }
+  .product-card:hover .product-wish { opacity: 1; }
+  .quick-add { position: absolute; bottom: 0; left: 0; right: 0; background: #0B3D2E; padding: 14px; text-align: center; transform: translateY(100%); transition: transform 0.35s ease; }
+  .product-card:hover .quick-add { transform: translateY(0); }
+  .quick-add span { color: #fff; font-size: 10px; letter-spacing: 0.22em; text-transform: uppercase; }
+  .product-info { padding-top: 20px; }
+  .product-meta { display: flex; justify-content: space-between; align-items: flex-start; }
+  .product-name { font-family: 'Playfair Display', serif; font-size: 18px; font-weight: 600; color: #0A0A0A; margin-bottom: 4px; letter-spacing: -0.01em; }
+  .product-sub { font-size: 11px; color: #8A8A8A; letter-spacing: 0.1em; text-transform: uppercase; }
+  .product-price { font-family: 'Cormorant Garamond', serif; font-size: 18px; font-weight: 500; color: #0B3D2E; }
+  .color-dots { display: flex; gap: 6px; margin-top: 14px; }
+  .color-dot { width: 14px; height: 14px; border-radius: 50%; border: 1px solid rgba(0,0,0,0.12); }
+  .color-dot.active { border-color: #0B3D2E; box-shadow: 0 0 0 2px rgba(11,61,46,0.2); }
+
+  /* WHY TAGO */
+  #why { background: #fff; }
+  .features-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 48px; }
+  .feature-item { text-align: center; }
+  .feature-icon { width: 72px; height: 72px; margin: 0 auto 28px; background: #F2EDE6; border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+  .feature-title { font-family: 'Playfair Display', serif; font-size: 20px; font-weight: 600; color: #0A0A0A; margin-bottom: 16px; }
+  .feature-desc { font-size: 14px; color: #6A6A6A; line-height: 1.8; font-weight: 300; }
+
+  /* STORY */
+  #story { background: #0B3D2E; padding: 140px 60px; position: relative; overflow: hidden; }
+  .story-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 100px; align-items: center; position: relative; z-index: 2; }
+  .story-watermark { position: absolute; right: -60px; top: 50%; transform: translateY(-50%); opacity: 0.06; z-index: 1; }
+  .story-quote { font-family: 'Cormorant Garamond', serif; font-size: clamp(18px,2vw,26px); font-weight: 300; color: rgba(255,255,255,0.85); line-height: 1.75; font-style: italic; margin-bottom: 40px; }
+  .founder-wrap { display: flex; align-items: center; gap: 20px; }
+  .founder-avatar { width: 48px; height: 48px; border-radius: 50%; background: rgba(168,195,176,0.2); border: 1px solid rgba(168,195,176,0.3); display: flex; align-items: center; justify-content: center; font-family: 'Playfair Display', serif; font-size: 18px; color: #A8C3B0; font-weight: 700; }
+  .founder-name { font-size: 13px; color: #fff; font-weight: 500; letter-spacing: 0.05em; margin-bottom: 3px; }
+  .founder-title { font-size: 11px; color: rgba(168,195,176,0.7); letter-spacing: 0.1em; text-transform: uppercase; }
+  .story-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 48px; }
+  .story-stat { border-top: 1px solid rgba(168,195,176,0.2); padding-top: 20px; }
+  .story-stat-val { font-family: 'Playfair Display', serif; font-size: 28px; font-weight: 700; color: #fff; }
+  .story-stat-label { font-size: 10px; color: rgba(168,195,176,0.6); letter-spacing: 0.2em; text-transform: uppercase; margin-top: 4px; }
+  .story-divider { width: 48px; height: 1px; background: rgba(168,195,176,0.4); margin-bottom: 32px; }
+
+  /* BESTSELLERS */
+  #bestsellers { background: #F9F7F4; }
+  .bs-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 40px; }
+  .bs-grid .product-image-wrap.large { height: 380px; }
+  .bs-grid .product-name.large { font-size: 20px; }
+  .bs-grid .product-price.large { font-size: 20px; }
+
+  /* TESTIMONIALS */
+  #testimonials { background: #fff; }
+  .testi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
+  .testi-card { padding: 44px 40px; background: #F9F7F4; border-top: 2px solid #0B3D2E; }
+  .testi-quote-mark { font-family: 'Playfair Display', serif; font-size: 72px; color: #D4E4DC; line-height: 0.8; margin-bottom: 24px; font-weight: 700; }
+  .testi-text { font-family: 'Cormorant Garamond', serif; font-size: 18px; line-height: 1.75; color: #2A2A2A; font-style: italic; margin-bottom: 36px; }
+  .testi-divider { border-top: 1px solid rgba(11,61,46,0.1); padding-top: 24px; }
+  .testi-name { font-size: 13px; font-weight: 500; color: #0A0A0A; margin-bottom: 4px; }
+  .testi-role { font-size: 11px; color: #6A6A6A; letter-spacing: 0.05em; }
+
+  /* NEWSLETTER */
+  #newsletter { background: #1B5E4A; text-align: center; }
+  .newsletter-inner { max-width: 700px; margin: 0 auto; }
+  .newsletter-h2 { font-family: 'Playfair Display', serif; font-size: clamp(30px,3vw,46px); font-weight: 700; color: #fff; line-height: 1.2; margin-bottom: 16px; letter-spacing: -0.02em; }
+  .newsletter-h2 em { font-style: italic; color: #A8C3B0; }
+  .newsletter-sub { font-size: 15px; color: rgba(255,255,255,0.55); line-height: 1.7; margin-bottom: 48px; font-weight: 300; }
+  .newsletter-form { display: flex; max-width: 500px; margin: 0 auto; }
+  .newsletter-input { flex: 1; padding: 16px 24px; background: rgba(255,255,255,0.08); border: 1px solid rgba(168,195,176,0.2); border-right: none; color: #fff; font-size: 13px; font-family: 'Jost', sans-serif; outline: none; border-radius: 0; }
+  .newsletter-input::placeholder { color: rgba(255,255,255,0.3); }
+  .newsletter-btn { background: #fff; color: #0B3D2E; border: none; padding: 16px 32px; font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; font-family: 'Jost', sans-serif; font-weight: 600; cursor: pointer; }
+  .newsletter-small { font-size: 10px; color: rgba(255,255,255,0.25); margin-top: 20px; letter-spacing: 0.05em; }
+  .newsletter-success { font-family: 'Cormorant Garamond', serif; font-size: 20px; color: #A8C3B0; font-style: italic; display: none; }
+
+  /* FOOTER */
+  footer { background: #0A0A0A; padding: 80px 60px 40px; }
+  .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 60px; margin-bottom: 80px; }
+  .footer-brand-desc { font-size: 13px; line-height: 1.8; font-weight: 300; color: rgba(255,255,255,0.35); max-width: 280px; margin-bottom: 32px; }
+  .footer-socials { display: flex; gap: 16px; }
+  .footer-social { width: 36px; height: 36px; border: 1px solid rgba(255,255,255,0.1); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 11px; color: rgba(255,255,255,0.4); text-decoration: none; transition: all 0.3s; }
+  .footer-social:hover { border-color: #A8C3B0; color: #A8C3B0; }
+  .footer-col-title { font-size: 10px; letter-spacing: 0.25em; text-transform: uppercase; color: rgba(255,255,255,0.5); margin-bottom: 24px; font-weight: 500; }
+  .footer-links { list-style: none; display: flex; flex-direction: column; gap: 14px; }
+  .footer-links a { font-size: 13px; color: rgba(255,255,255,0.35); text-decoration: none; font-weight: 300; transition: color 0.3s; }
+  .footer-links a:hover { color: #fff; }
+  .footer-bottom { border-top: 1px solid rgba(255,255,255,0.06); padding-top: 32px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; }
+  .footer-copy { font-size: 11px; color: rgba(255,255,255,0.2); font-weight: 300; }
+  .footer-policies { display: flex; gap: 32px; }
+  .footer-policies a { font-size: 11px; color: rgba(255,255,255,0.2); text-decoration: none; font-weight: 300; }
+
+  /* Shirt SVG helper */
+  .shirt-svg-wrap { display: flex; justify-content: center; align-items: center; }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+  <div class="nav-inner">
+    <a href="#" class="nav-logo">
+      <div class="nav-logo-box"><span>T</span></div>
+      <span class="nav-brand">TaGo</span>
+    </a>
+    <div class="nav-links">
+      <a href="#collection">Collection</a>
+      <a href="#story">About</a>
+      <a href="#why">Craftsmanship</a>
+      <a href="#testimonials">Stories</a>
+      <a href="#collection" class="cta">Shop Now</a>
+    </div>
+    <div class="nav-cart">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#fff" stroke-width="1.5">
+        <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/>
+        <line x1="3" y1="6" x2="21" y2="6"/>
+        <path d="M16 10a4 4 0 01-8 0"/>
+      </svg>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-overlay"></div>
+  <div class="hero-line" style="left:5%"></div>
+  <div class="hero-line" style="right:5%"></div>
+
+  <div class="hero-shirt-main" id="heroShirt1">
+    <svg viewBox="0 0 280 320" width="420" height="479" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="fab1" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#FFFFFF"/><stop offset="100%" stop-color="#A8C3B0"/></linearGradient>
+        <filter id="fs1"><feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="#000" flood-opacity="0.12"/></filter>
+      </defs>
+      <path d="M70 45 L20 90 L50 110 L50 290 L230 290 L230 110 L260 90 L210 45" fill="url(#fab1)" filter="url(#fs1)" stroke="#A8C3B0" stroke-width="1"/>
+      <path d="M140 30 L70 45 L110 75 Z" fill="#F8F8F8" stroke="#A8C3B0" stroke-width="1.5"/>
+      <path d="M140 30 L210 45 L170 75 Z" fill="#F8F8F8" stroke="#A8C3B0" stroke-width="1.5"/>
+      <path d="M110 75 L140 55 L170 75 L140 95 Z" fill="#A8C3B0" stroke="#A8C3B0" stroke-width="1"/>
+      <path d="M70 45 L20 90 L50 110 L85 75 Z" fill="url(#fab1)" stroke="#A8C3B0" stroke-width="1"/>
+      <path d="M210 45 L260 90 L230 110 L195 75 Z" fill="url(#fab1)" stroke="#A8C3B0" stroke-width="1"/>
+      <line x1="140" y1="90" x2="140" y2="285" stroke="#A8C3B0" stroke-width="1.5"/>
+      <circle cx="140" cy="120" r="4" fill="#A8C3B0" stroke="#F8F8F8" stroke-width="1"/>
+      <circle cx="140" cy="150" r="4" fill="#A8C3B0" stroke="#F8F8F8" stroke-width="1"/>
+      <circle cx="140" cy="180" r="4" fill="#A8C3B0" stroke="#F8F8F8" stroke-width="1"/>
+      <circle cx="140" cy="210" r="4" fill="#A8C3B0" stroke="#F8F8F8" stroke-width="1"/>
+      <circle cx="140" cy="240" r="4" fill="#A8C3B0" stroke="#F8F8F8" stroke-width="1"/>
+      <rect x="85" y="130" width="40" height="32" rx="2" fill="none" stroke="#A8C3B0" stroke-width="1.2"/>
+    </svg>
+  </div>
+
+  <div class="hero-shirt-ghost" id="heroShirt2">
+    <svg viewBox="0 0 280 320" width="420" height="479" fill="none">
+      <path d="M70 45 L20 90 L50 110 L50 290 L230 290 L230 110 L260 90 L210 45" fill="#A8C3B0" stroke="#fff" stroke-width="1"/>
+      <path d="M140 30 L70 45 L110 75 Z" fill="#A8C3B0" stroke="#fff" stroke-width="1.5"/>
+      <path d="M140 30 L210 45 L170 75 Z" fill="#A8C3B0" stroke="#fff" stroke-width="1.5"/>
+    </svg>
+  </div>
+
+  <div class="hero-content">
+    <div style="max-width:680px">
+      <div class="hero-eyebrow" id="eyebrow">
+        <div class="hero-line-dec"></div>
+        <span>Premium Men's Shirts — Est. 2024</span>
+      </div>
+      <h1 class="hero-h1" id="heroH1">
+        Crafted for Men<br/>
+        <em>Who Command</em><br/>
+        Respect.
+      </h1>
+      <p class="hero-sub" id="heroSub">
+        Luxury shirts designed with precision, comfort, and timeless elegance — for those who understand the difference.
+      </p>
+      <div class="hero-ctas" id="heroCtas">
+        <button class="btn-primary" onclick="document.getElementById('collection').scrollIntoView({behavior:'smooth'})">Shop Collection</button>
+        <a href="#story" class="hero-link">
+          Our Story
+          <svg viewBox="0 0 20 10" width="30" height="12" fill="none">
+            <line x1="0" y1="5" x2="18" y2="5" stroke="currentColor" stroke-width="1"/>
+            <path d="M14 1 L18 5 L14 9" stroke="currentColor" stroke-width="1" fill="none"/>
+          </svg>
+        </a>
+      </div>
+    </div>
+
+    <div class="hero-stats" id="heroStats">
+      <div class="stats-bar">
+        <div class="stat-item"><div class="stat-val">4.9★</div><div class="stat-label">Customer Rating</div></div>
+        <div class="stat-item"><div class="stat-val">2,400+</div><div class="stat-label">Shirts Crafted</div></div>
+        <div class="stat-item"><div class="stat-val">12</div><div class="stat-label">Fabric Origins</div></div>
+        <div class="stat-item" style="border-right:none"><div class="stat-val">100%</div><div class="stat-label">Handfinished</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="scroll-indicator" id="scrollInd">
+    <span>Scroll</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- COLLECTION -->
+<section id="collection">
+  <div class="container">
+    <div class="collection-header fade-in">
+      <div>
+        <div class="section-eyebrow"><div class="eyebrow-line"></div><span class="eyebrow-text">The Collection</span></div>
+        <h2 class="section-heading">Shirts Engineered<br/><em>for Excellence.</em></h2>
+      </div>
+      <a href="#" class="link-underline">View All Shirts</a>
+    </div>
+    <div class="product-grid">
+      <!-- Card 1 -->
+      <div class="product-card fade-in" style="transition-delay:0s">
+        <div class="product-image-wrap" style="background:linear-gradient(135deg,#F8F8F8,#E8E4DF80)">
+          <div class="product-tag">BESTSELLER</div>
+          <div class="product-wish"><svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="#0B3D2E" stroke-width="1.3"><path d="M8 13.5S2 10 2 5.5A3.5 3.5 0 018 3a3.5 3.5 0 016 2.5C14 10 8 13.5 8 13.5z"/></svg></div>
+          <svg viewBox="0 0 280 320" width="160" height="182" fill="none"><defs><linearGradient id="f1" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#F8F8F8"/><stop offset="100%" stop-color="#E8E4DF"/></linearGradient></defs><path d="M70 45 L20 90 L50 110 L50 290 L230 290 L230 110 L260 90 L210 45" fill="url(#f1)" stroke="#E8E4DF" stroke-width="1"/><path d="M140 30 L70 45 L110 75 Z" fill="#F8F8F8" stroke="#E8E4DF" stroke-width="1.5"/><path d="M140 30 L210 45 L170 75 Z" fill="#F8F8F8" stroke="#E8E4DF" stroke-width="1.5"/><path d="M110 75 L140 55 L170 75 L140 95 Z" fill="#E8E4DF" stroke="#E8E4DF"/><path d="M70 45 L20 90 L50 110 L85 75 Z" fill="url(#f1)" stroke="#E8E4DF" stroke-width="1"/><path d="M210 45 L260 90 L230 110 L195 75 Z" fill="url(#f1)" stroke="#E8E4DF" stroke-width="1"/><line x1="140" y1="90" x2="140" y2="285" stroke="#E8E4DF" stroke-width="1.5"/><circle cx="140" cy="120" r="4" fill="#E8E4DF" stroke="#F8F8F8"/><circle cx="140" cy="150" r="4" fill="#E8E4DF" stroke="#F8F8F8"/><circle cx="140" cy="180" r="4" fill="#E8E4DF" stroke="#F8F8F8"/><circle cx="140" cy="210" r="4" fill="#E8E4DF" stroke="#F8F8F8"/><rect x="85" y="130" width="40" height="32" rx="2" fill="none" stroke="#E8E4DF" stroke-width="1.2"/></svg>
+          <div class="quick-add"><span>Select Size &amp; Add to Cart</span></div>
+        </div>
+        <div class="product-info">
+          <div class="product-meta">
+            <div><div class="product-name">The Atlas</div><div class="product-sub">Egyptian Cotton Broadcloth</div></div>
+            <div class="product-price">₹7,500</div>
+          </div>
+          <div class="color-dots">
+            <div class="color-dot active" style="background:#fff"></div>
+            <div class="color-dot" style="background:#F5EFE6"></div>
+            <div class="color-dot" style="background:#E8EEE8"></div>
+            <div class="color-dot" style="background:#EEF0F5"></div>
+          </div>
+        </div>
+      </div>
+      <!-- Card 2 -->
+      <div class="product-card fade-in" style="transition-delay:0.12s">
+        <div class="product-image-wrap" style="background:linear-gradient(135deg,#F5EFE6,#D9CDBF80)">
+          <div class="product-tag" style="background:#1B5E4A">NEW</div>
+          <div class="product-wish"><svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="#0B3D2E" stroke-width="1.3"><path d="M8 13.5S2 10 2 5.5A3.5 3.5 0 018 3a3.5 3.5 0 016 2.5C14 10 8 13.5 8 13.5z"/></svg></div>
+          <svg viewBox="0 0 280 320" width="160" height="182" fill="none"><defs><linearGradient id="f2" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#F5EFE6"/><stop offset="100%" stop-color="#D9CDBF"/></linearGradient></defs><path d="M70 45 L20 90 L50 110 L50 290 L230 290 L230 110 L260 90 L210 45" fill="url(#f2)" stroke="#D9CDBF" stroke-width="1"/><path d="M140 30 L70 45 L110 75 Z" fill="#F5EFE6" stroke="#D9CDBF" stroke-width="1.5"/><path d="M140 30 L210 45 L170 75 Z" fill="#F5EFE6" stroke="#D9CDBF" stroke-width="1.5"/><path d="M110 75 L140 55 L170 75 L140 95 Z" fill="#D9CDBF" stroke="#D9CDBF"/><path d="M70 45 L20 90 L50 110 L85 75 Z" fill="url(#f2)" stroke="#D9CDBF" stroke-width="1"/><path d="M210 45 L260 90 L230 110 L195 75 Z" fill="url(#f2)" stroke="#D9CDBF" stroke-width="1"/><line x1="140" y1="90" x2="140" y2="285" stroke="#D9CDBF" stroke-width="1.5"/><circle cx="140" cy="120" r="4" fill="#D9CDBF" stroke="#F5EFE6"/><circle cx="140" cy="150" r="4" fill="#D9CDBF" stroke="#F5EFE6"/><circle cx="140" cy="180" r="4" fill="#D9CDBF" stroke="#F5EFE6"/><circle cx="140" cy="210" r="4" fill="#D9CDBF" stroke="#F5EFE6"/><rect x="85" y="130" width="40" height="32" rx="2" fill="none" stroke="#D9CDBF" stroke-width="1.2"/></svg>
+          <div class="quick-add"><span>Select Size &amp; Add to Cart</span></div>
+        </div>
+        <div class="product-info">
+          <div class="product-meta">
+            <div><div class="product-name">The Meridian</div><div class="product-sub">Swiss Poplin Weave</div></div>
+            <div class="product-price">₹8,200</div>
+          </div>
+          <div class="color-dots">
+            <div class="color-dot active" style="background:#F5EFE6"></div>
+            <div class="color-dot" style="background:#fff"></div>
+            <div class="color-dot" style="background:#E8EEE8"></div>
+            <div class="color-dot" style="background:#EEF0F5"></div>
+          </div>
+        </div>
+      </div>
+      <!-- Card 3 -->
+      <div class="product-card fade-in" style="transition-delay:0.24s">
+        <div class="product-image-wrap" style="background:linear-gradient(135deg,#E8EFE8,#C8D9C880)">
+          <div class="product-tag" style="background:#C9A96E">LIMITED</div>
+          <div class="product-wish"><svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="#0B3D2E" stroke-width="1.3"><path d="M8 13.5S2 10 2 5.5A3.5 3.5 0 018 3a3.5 3.5 0 016 2.5C14 10 8 13.5 8 13.5z"/></svg></div>
+          <svg viewBox="0 0 280 320" width="160" height="182" fill="none"><defs><linearGradient id="f3" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#E8EFE8"/><stop offset="100%" stop-color="#C8D9C8"/></linearGradient></defs><path d="M70 45 L20 90 L50 110 L50 290 L230 290 L230 110 L260 90 L210 45" fill="url(#f3)" stroke="#C8D9C8" stroke-width="1"/><path d="M140 30 L70 45 L110 75 Z" fill="#E8EFE8" stroke="#C8D9C8" stroke-width="1.5"/><path d="M140 30 L210 45 L170 75 Z" fill="#E8EFE8" stroke="#C8D9C8" stroke-width="1.5"/><path d="M110 75 L140 55 L170 75 L140 95 Z" fill="#C8D9C8" stroke="#C8D9C8"/><path d="M70 45 L20 90 L50 110 L85 75 Z" fill="url(#f3)" stroke="#C8D9C8" stroke-width="1"/><path d="M210 45 L260 90 L230 110 L195 75 Z" fill="url(#f3)" stroke="#C8D9C8" stroke-width="1"/><line x1="140" y1="90" x2="140" y2="285" stroke="#C8D9C8" stroke-width="1.5"/><circle cx="140" cy="120" r="4" fill="#C8D9C8" stroke="#E8EFE8"/><circle cx="140" cy="150" r="4" fill="#C8D9C8" stroke="#E8EFE8"/><circle cx="140" cy="180" r="4" fill="#C8D9C8" stroke="#E8EFE8"/><circle cx="140" cy="210" r="4" fill="#C8D9C8" stroke="#E8EFE8"/><rect x="85" y="130" width="40" height="32" rx="2" fill="none" stroke="#C8D9C8" stroke-width="1.2"/></svg>
+          <div class="quick-add"><span>Select Size &amp; Add to Cart</span></div>
+        </div>
+        <div class="product-info">
+          <div class="product-meta">
+            <div><div class="product-name">The Sovereign</div><div class="product-sub">Sea Island Cotton</div></div>
+            <div class="product-price">₹9,800</div>
+          </div>
+          <div class="color-dots">
+            <div class="color-dot active" style="background:#E8EEE8"></div>
+            <div class="color-dot" style="background:#fff"></div>
+            <div class="color-dot" style="background:#F5EFE6"></div>
+            <div class="color-dot" style="background:#EEF0F5"></div>
+          </div>
+        </div>
+      </div>
+      <!-- Card 4 -->
+      <div class="product-card fade-in" style="transition-delay:0.36s">
+        <div class="product-image-wrap" style="background:linear-gradient(135deg,#EEF0F5,#CDD2DF80)">
+          <div class="product-wish"><svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="#0B3D2E" stroke-width="1.3"><path d="M8 13.5S2 10 2 5.5A3.5 3.5 0 018 3a3.5 3.5 0 016 2.5C14 10 8 13.5 8 13.5z"/></svg></div>
+          <svg viewBox="0 0 280 320" width="160" height="182" fill="none"><defs><linearGradient id="f4" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#EEF0F5"/><stop offset="100%" stop-color="#CDD2DF"/></linearGradient></defs><path d="M70 45 L20 90 L50 110 L50 290 L230 290 L230 110 L260 90 L210 45" fill="url(#f4)" stroke="#CDD2DF" stroke-width="1"/><path d="M140 30 L70 45 L110 75 Z" fill="#EEF0F5" stroke="#CDD2DF" stroke-width="1.5"/><path d="M140 30 L210 45 L170 75 Z" fill="#EEF0F5" stroke="#CDD2DF" stroke-width="1.5"/><path d="M110 75 L140 55 L170 75 L140 95 Z" fill="#CDD2DF" stroke="#CDD2DF"/><path d="M70 45 L20 90 L50 110 L85 75 Z" fill="url(#f4)" stroke="#CDD2DF" stroke-width="1"/><path d="M210 45 L260 90 L230 110 L195 75 Z" fill="url(#f4)" stroke="#CDD2DF" stroke-width="1"/><line x1="140" y1="90" x2="140" y2="285" stroke="#CDD2DF" stroke-width="1.5"/><circle cx="140" cy="120" r="4" fill="#CDD2DF" stroke="#EEF0F5"/><circle cx="140" cy="150" r="4" fill="#CDD2DF" stroke="#EEF0F5"/><circle cx="140" cy="180" r="4" fill="#CDD2DF" stroke="#EEF0F5"/><circle cx="140" cy="210" r="4" fill="#CDD2DF" stroke="#EEF0F5"/><rect x="85" y="130" width="40" height="32" rx="2" fill="none" stroke="#CDD2DF" stroke-width="1.2"/></svg>
+          <div class="quick-add"><span>Select Size &amp; Add to Cart</span></div>
+        </div>
+        <div class="product-info">
+          <div class="product-meta">
+            <div><div class="product-name">The Consul</div><div class="product-sub">Pima Long-Staple Cotton</div></div>
+            <div class="product-price">₹6,900</div>
+          </div>
+          <div class="color-dots">
+            <div class="color-dot active" style="background:#EEF0F5"></div>
+            <div class="color-dot" style="background:#fff"></div>
+            <div class="color-dot" style="background:#F5EFE6"></div>
+            <div class="color-dot" style="background:#E8EEE8"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY TAGO -->
+<section id="why">
+  <div class="container">
+    <div class="fade-in" style="text-align:center;margin-bottom:88px">
+      <div class="section-eyebrow center"><div class="eyebrow-line"></div><span class="eyebrow-text">The TaGo Difference</span><div class="eyebrow-line"></div></div>
+      <h2 class="section-heading center">Why Discerning Men<br/>Choose <em>TaGo</em></h2>
+    </div>
+    <div class="features-grid">
+      <div class="feature-item fade-in" style="transition-delay:0s">
+        <div class="feature-icon">
+          <svg viewBox="0 0 48 48" width="32" height="32" fill="none"><circle cx="24" cy="24" r="20" stroke="#0B3D2E" stroke-width="1.5"/><path d="M16 24 Q24 16 32 24 Q24 32 16 24Z" fill="#0B3D2E" opacity="0.15"/><path d="M16 24 Q24 16 32 24" stroke="#0B3D2E" stroke-width="1.5" fill="none"/><circle cx="24" cy="24" r="3" fill="#0B3D2E"/></svg>
+        </div>
+        <div class="feature-title">Premium Fabrics</div>
+        <div class="feature-desc">Sourced from the world's finest mills — Egyptian cotton, Swiss poplin, and Sea Island fibres.</div>
+      </div>
+      <div class="feature-item fade-in" style="transition-delay:0.15s">
+        <div class="feature-icon">
+          <svg viewBox="0 0 48 48" width="32" height="32" fill="none"><path d="M10 38 L24 10 L38 38" stroke="#0B3D2E" stroke-width="1.5" fill="none"/><path d="M15 28 L33 28" stroke="#0B3D2E" stroke-width="1.5"/><circle cx="24" cy="10" r="3" fill="#0B3D2E" opacity="0.3"/></svg>
+        </div>
+        <div class="feature-title">Tailored Fit</div>
+        <div class="feature-desc">Engineered to move with the modern man — precise cuts that drape the body, never constrain it.</div>
+      </div>
+      <div class="feature-item fade-in" style="transition-delay:0.3s">
+        <div class="feature-icon">
+          <svg viewBox="0 0 48 48" width="32" height="32" fill="none"><rect x="10" y="10" width="28" height="28" rx="2" stroke="#0B3D2E" stroke-width="1.5"/><path d="M17 24 L22 29 L31 19" stroke="#0B3D2E" stroke-width="1.5" stroke-linecap="round"/></svg>
+        </div>
+        <div class="feature-title">Timeless Design</div>
+        <div class="feature-desc">No trends, no seasons. Each shirt is designed to be as impeccable a decade from now as today.</div>
+      </div>
+      <div class="feature-item fade-in" style="transition-delay:0.45s">
+        <div class="feature-icon">
+          <svg viewBox="0 0 48 48" width="32" height="32" fill="none"><path d="M24 8 L28 18 L39 18 L30 25 L33 36 L24 29 L15 36 L18 25 L9 18 L20 18 Z" stroke="#0B3D2E" stroke-width="1.5" fill="none"/></svg>
+        </div>
+        <div class="feature-title">Limited Production</div>
+        <div class="feature-desc">Each run is deliberately small. Exclusivity is not a marketing term at TaGo — it is a commitment.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BRAND STORY -->
+<section id="story">
+  <div class="story-watermark">
+    <svg viewBox="0 0 280 320" width="500" height="570" fill="none"><path d="M70 45 L20 90 L50 110 L50 290 L230 290 L230 110 L260 90 L210 45" fill="#fff" stroke="#A8C3B0" stroke-width="1"/><path d="M140 30 L70 45 L110 75 Z" fill="#fff" stroke="#A8C3B0" stroke-width="1.5"/><path d="M140 30 L210 45 L170 75 Z" fill="#fff" stroke="#A8C3B0" stroke-width="1.5"/></svg>
+  </div>
+  <div class="container">
+    <div class="story-grid">
+      <div class="fade-in from-right">
+        <div class="section-eyebrow"><div class="eyebrow-line" style="background:#A8C3B0"></div><span class="eyebrow-text" style="color:#A8C3B0">Our Story</span></div>
+        <h2 class="section-heading white" style="margin-top:20px;margin-bottom:32px">A Belief.<br/><em style="color:#A8C3B0">A Standard.</em><br/>A Legacy.</h2>
+        <div class="story-divider"></div>
+      </div>
+      <div class="fade-in" style="transition-delay:0.2s">
+        <blockquote class="story-quote">"TaGo was founded with a simple belief: every man deserves a shirt that reflects confidence, sophistication, and excellence. Not as an exception — but as a standard."</blockquote>
+        <div class="founder-wrap">
+          <div class="founder-avatar">T</div>
+          <div>
+            <div class="founder-name">Tarun Goyal</div>
+            <div class="founder-title">Founder, TaGo</div>
+          </div>
+        </div>
+        <div class="story-stats">
+          <div class="story-stat"><div class="story-stat-val">2024</div><div class="story-stat-label">Year Founded</div></div>
+          <div class="story-stat"><div class="story-stat-val">Mumbai</div><div class="story-stat-label">Headquarters</div></div>
+          <div class="story-stat"><div class="story-stat-val">16</div><div class="story-stat-label">Fabric Partners</div></div>
+          <div class="story-stat"><div class="story-stat-val">Zero</div><div class="story-stat-label">Compromise</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BESTSELLERS -->
+<section id="bestsellers">
+  <div class="container">
+    <div class="collection-header fade-in">
+      <div>
+        <div class="section-eyebrow"><div class="eyebrow-line"></div><span class="eyebrow-text">Most Coveted</span></div>
+        <h2 class="section-heading">Best Sellers</h2>
+      </div>
+      <a href="#" class="link-underline">Shop All</a>
+    </div>
+    <div class="bs-grid">
+      <div class="product-card fade-in" style="transition-delay:0s">
+        <div class="product-image-wrap large" style="background:linear-gradient(135deg,#F9F5F0,#E0D5C780);height:380px">
+          <div class="product-wish"><svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="#0B3D2E" stroke-width="1.3"><path d="M8 13.5S2 10 2 5.5A3.5 3.5 0 018 3a3.5 3.5 0 016 2.5C14 10 8 13.5 8 13.5z"/></svg></div>
+          <svg viewBox="0 0 280 320" width="200" height="228" fill="none"><defs><linearGradient id="bs1" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#F9F5F0"/><stop offset="100%" stop-color="#E0D5C7"/></linearGradient></defs><path d="M70 45 L20 90 L50 110 L50 290 L230 290 L230 110 L260 90 L210 45" fill="url(#bs1)" stroke="#E0D5C7" stroke-width="1"/><path d="M140 30 L70 45 L110 75 Z" fill="#F9F5F0" stroke="#E0D5C7" stroke-width="1.5"/><path d="M140 30 L210 45 L170 75 Z" fill="#F9F5F0" stroke="#E0D5C7" stroke-width="1.5"/><path d="M110 75 L140 55 L170 75 L140 95 Z" fill="#E0D5C7" stroke="#E0D5C7"/><path d="M70 45 L20 90 L50 110 L85 75 Z" fill="url(#bs1)" stroke="#E0D5C7" stroke-width="1"/><path d="M210 45 L260 90 L230 110 L195 75 Z" fill="url(#bs1)" stroke="#E0D5C7" stroke-width="1"/><line x1="140" y1="90" x2="140" y2="285" stroke="#E0D5C7" stroke-width="1.5"/><circle cx="140" cy="120" r="4" fill="#E0D5C7" stroke="#F9F5F0"/><circle cx="140" cy="150" r="4" fill="#E0D5C7" stroke="#F9F5F0"/><circle cx="140" cy="180" r="4" fill="#E0D5C7" stroke="#F9F5F0"/><circle cx="140" cy="210" r="4" fill="#E0D5C7" stroke="#F9F5F0"/><rect x="85" y="130" width="40" height="32" rx="2" fill="none" stroke="#E0D5C7" stroke-width="1.2"/></svg>
+          <div class="quick-add"><span>Select Size &amp; Add to Cart</span></div>
+        </div>
+        <div class="product-info">
+          <div class="product-meta">
+            <div><div class="product-name large" style="font-size:20px">The Envoy</div><div class="product-sub">French Twill Weave</div></div>
+            <div class="product-price" style="font-size:20px">₹8,900</div>
+          </div>
+          <div class="color-dots">
+            <div class="color-dot active" style="background:#F9F5F0"></div>
+            <div class="color-dot" style="background:#fff"></div>
+            <div class="color-dot" style="background:#E8EEE8"></div>
+          </div>
+        </div>
+      </div>
+      <div class="product-card fade-in" style="transition-delay:0.15s">
+        <div class="product-image-wrap" style="background:linear-gradient(135deg,#F0F5F0,#CADACA80)">
+          <div class="product-wish"><svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="#0B3D2E" stroke-width="1.3"><path d="M8 13.5S2 10 2 5.5A3.5 3.5 0 018 3a3.5 3.5 0 016 2.5C14 10 8 13.5 8 13.5z"/></svg></div>
+          <svg viewBox="0 0 280 320" width="160" height="182" fill="none"><defs><linearGradient id="bs2" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#F0F5F0"/><stop offset="100%" stop-color="#CADACA"/></linearGradient></defs><path d="M70 45 L20 90 L50 110 L50 290 L230 290 L230 110 L260 90 L210 45" fill="url(#bs2)" stroke="#CADACA" stroke-width="1"/><path d="M140 30 L70 45 L110 75 Z" fill="#F0F5F0" stroke="#CADACA" stroke-width="1.5"/><path d="M140 30 L210 45 L170 75 Z" fill="#F0F5F0" stroke="#CADACA" stroke-width="1.5"/><path d="M110 75 L140 55 L170 75 L140 95 Z" fill="#CADACA" stroke="#CADACA"/><path d="M70 45 L20 90 L50 110 L85 75 Z" fill="url(#bs2)" stroke="#CADACA"/><path d="M210 45 L260 90 L230 110 L195 75 Z" fill="url(#bs2)" stroke="#CADACA"/><line x1="140" y1="90" x2="140" y2="285" stroke="#CADACA" stroke-width="1.5"/><circle cx="140" cy="120" r="4" fill="#CADACA" stroke="#F0F5F0"/><circle cx="140" cy="150" r="4" fill="#CADACA" stroke="#F0F5F0"/><circle cx="140" cy="180" r="4" fill="#CADACA" stroke="#F0F5F0"/><circle cx="140" cy="210" r="4" fill="#CADACA" stroke="#F0F5F0"/><rect x="85" y="130" width="40" height="32" rx="2" fill="none" stroke="#CADACA" stroke-width="1.2"/></svg>
+          <div class="quick-add"><span>Select Size &amp; Add to Cart</span></div>
+        </div>
+        <div class="product-info">
+          <div class="product-meta">
+            <div><div class="product-name">The Prestige</div><div class="product-sub">Dual-Ply Oxford</div></div>
+            <div class="product-price">₹7,200</div>
+          </div>
+          <div class="color-dots"><div class="color-dot active" style="background:#F0F5F0"></div><div class="color-dot" style="background:#fff"></div><div class="color-dot" style="background:#F5EFE6"></div></div>
+        </div>
+      </div>
+      <div class="product-card fade-in" style="transition-delay:0.3s">
+        <div class="product-image-wrap" style="background:linear-gradient(135deg,#F5F0F5,#DDD0DD80)">
+          <div class="product-wish"><svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="#0B3D2E" stroke-width="1.3"><path d="M8 13.5S2 10 2 5.5A3.5 3.5 0 018 3a3.5 3.5 0 016 2.5C14 10 8 13.5 8 13.5z"/></svg></div>
+          <svg viewBox="0 0 280 320" width="160" height="182" fill="none"><defs><linearGradient id="bs3" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#F5F0F5"/><stop offset="100%" stop-color="#DDD0DD"/></linearGradient></defs><path d="M70 45 L20 90 L50 110 L50 290 L230 290 L230 110 L260 90 L210 45" fill="url(#bs3)" stroke="#DDD0DD" stroke-width="1"/><path d="M140 30 L70 45 L110 75 Z" fill="#F5F0F5" stroke="#DDD0DD" stroke-width="1.5"/><path d="M140 30 L210 45 L170 75 Z" fill="#F5F0F5" stroke="#DDD0DD" stroke-width="1.5"/><path d="M110 75 L140 55 L170 75 L140 95 Z" fill="#DDD0DD" stroke="#DDD0DD"/><path d="M70 45 L20 90 L50 110 L85 75 Z" fill="url(#bs3)" stroke="#DDD0DD"/><path d="M210 45 L260 90 L230 110 L195 75 Z" fill="url(#bs3)" stroke="#DDD0DD"/><line x1="140" y1="90" x2="140" y2="285" stroke="#DDD0DD" stroke-width="1.5"/><circle cx="140" cy="120" r="4" fill="#DDD0DD" stroke="#F5F0F5"/><circle cx="140" cy="150" r="4" fill="#DDD0DD" stroke="#F5F0F5"/><circle cx="140" cy="180" r="4" fill="#DDD0DD" stroke="#F5F0F5"/><circle cx="140" cy="210" r="4" fill="#DDD0DD" stroke="#F5F0F5"/><rect x="85" y="130" width="40" height="32" rx="2" fill="none" stroke="#DDD0DD" stroke-width="1.2"/></svg>
+          <div class="quick-add"><span>Select Size &amp; Add to Cart</span></div>
+        </div>
+        <div class="product-info">
+          <div class="product-meta">
+            <div><div class="product-name">The Luminary</div><div class="product-sub">Herringbone Weave</div></div>
+            <div class="product-price">₹9,200</div>
+          </div>
+          <div class="color-dots"><div class="color-dot active" style="background:#F5F0F5"></div><div class="color-dot" style="background:#fff"></div><div class="color-dot" style="background:#EEF0F5"></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials">
+  <div class="container">
+    <div class="fade-in" style="text-align:center;margin-bottom:80px">
+      <div class="section-eyebrow center"><div class="eyebrow-line"></div><span class="eyebrow-text">Testimonials</span><div class="eyebrow-line"></div></div>
+      <h2 class="section-heading center" style="margin-top:20px">Worn by Those Who<br/><em>Set the Standard</em></h2>
+    </div>
+    <div class="testi-grid">
+      <div class="testi-card fade-in" style="transition-delay:0s">
+        <div class="testi-quote-mark">"</div>
+        <p class="testi-text">The Atlas is unlike anything I've worn. The moment I put it on, I understood what luxury truly means.</p>
+        <div class="testi-divider">
+          <div class="testi-name">Arjun Mehta</div>
+          <div class="testi-role">Founder, Meridian Capital · Mumbai</div>
+        </div>
+      </div>
+      <div class="testi-card fade-in" style="transition-delay:0.15s">
+        <div class="testi-quote-mark">"</div>
+        <p class="testi-text">I've worn shirts from Tom Ford and Brioni. TaGo holds its own — and at a fraction of the import price.</p>
+        <div class="testi-divider">
+          <div class="testi-name">Rahul Singhania</div>
+          <div class="testi-role">Creative Director · Delhi</div>
+        </div>
+      </div>
+      <div class="testi-card fade-in" style="transition-delay:0.3s">
+        <div class="testi-quote-mark">"</div>
+        <p class="testi-text">Three months in, the collar still holds its shape perfectly. These shirts are investments, not purchases.</p>
+        <div class="testi-divider">
+          <div class="testi-name">Vikram Patel</div>
+          <div class="testi-role">Partner, Axis Ventures · Bangalore</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NEWSLETTER -->
+<section id="newsletter">
+  <div class="container">
+    <div class="newsletter-inner fade-in">
+      <div class="section-eyebrow center" style="margin-bottom:24px"><div class="eyebrow-line" style="background:rgba(168,195,176,0.5)"></div><span class="eyebrow-text" style="color:#A8C3B0">Exclusive Access</span><div class="eyebrow-line" style="background:rgba(168,195,176,0.5)"></div></div>
+      <h2 class="newsletter-h2">First Access.<br/><em>Always.</em></h2>
+      <p class="newsletter-sub">Join our inner circle for early access to new collections, private sales, and the stories behind each shirt.</p>
+      <div class="newsletter-form">
+        <input class="newsletter-input" type="email" id="nlEmail" placeholder="Your email address"/>
+        <button class="newsletter-btn" onclick="handleNewsletter()">Join</button>
+      </div>
+      <div class="newsletter-success" id="nlSuccess">Welcome to the TaGo circle. Expect something extraordinary.</div>
+      <p class="newsletter-small">No spam. Unsubscribe anytime. Your privacy matters.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:24px">
+          <div style="width:28px;height:28px;background:#0B3D2E;border-radius:2px;display:flex;align-items:center;justify-content:center"><span style="color:#fff;font-family:'Playfair Display',serif;font-size:13px;font-weight:700">T</span></div>
+          <span style="font-family:'Playfair Display',serif;font-size:18px;font-weight:700;letter-spacing:0.15em;color:#fff;text-transform:uppercase">TaGo</span>
+        </div>
+        <p class="footer-brand-desc">Premium men's shirts crafted for those who lead with confidence and dress with intention.</p>
+        <div class="footer-socials">
+          <a href="#" class="footer-social">In</a>
+          <a href="#" class="footer-social">Ig</a>
+          <a href="#" class="footer-social">Tw</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-col-title">Collection</div>
+        <ul class="footer-links">
+          <li><a href="#">The Atlas</a></li><li><a href="#">The Meridian</a></li><li><a href="#">The Sovereign</a></li><li><a href="#">The Consul</a></li><li><a href="#">New Arrivals</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-col-title">Company</div>
+        <ul class="footer-links">
+          <li><a href="#">Our Story</a></li><li><a href="#">Craftsmanship</a></li><li><a href="#">Sustainability</a></li><li><a href="#">Press</a></li><li><a href="#">Careers</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-col-title">Support</div>
+        <ul class="footer-links">
+          <li><a href="#">Size Guide</a></li><li><a href="#">Shipping &amp; Returns</a></li><li><a href="#">Care Instructions</a></li><li><a href="#">Contact Us</a></li><li><a href="#">FAQ</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p class="footer-copy">© 2024 TaGo. All rights reserved. Crafted with intention in Mumbai, India.</p>
+      <div class="footer-policies">
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Service</a>
+        <a href="#">Cookie Policy</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Hero entrance
+  window.addEventListener('load', () => {
+    setTimeout(() => {
+      document.getElementById('eyebrow').classList.add('show');
+      document.getElementById('heroH1').classList.add('show');
+      document.getElementById('heroSub').classList.add('show');
+      document.getElementById('heroCtas').classList.add('show');
+      document.getElementById('heroStats').classList.add('show');
+      document.getElementById('scrollInd').classList.add('show');
+      document.getElementById('heroShirt1').classList.add('show');
+      document.getElementById('heroShirt2').classList.add('show');
+    }, 100);
+  });
+
+  // Nav scroll
+  window.addEventListener('scroll', () => {
+    const nav = document.getElementById('navbar');
+    if (window.scrollY > 60) nav.classList.add('scrolled');
+    else nav.classList.remove('scrolled');
+  });
+
+  // Fade in on scroll
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) entry.target.classList.add('visible');
+    });
+  }, { threshold: 0.12 });
+
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+  // Newsletter
+  function handleNewsletter() {
+    const email = document.getElementById('nlEmail').value;
+    if (email.includes('@')) {
+      document.querySelector('.newsletter-form').style.display = 'none';
+      document.getElementById('nlSuccess').style.display = 'block';
+    }
+  }
+</script>
+</body>
+</html>
