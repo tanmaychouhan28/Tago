@@ -1,49 +1,60 @@
 <div align="center">
 
-# T A G O
+<br />
+
+# `T A G O`
 ### *Crafted for Men Who Command Respect*
 
-**An Interactive Demo Website for a Luxury Artisanal Men's Shirt House**  
+**Concept Demo Storefront & Digital Atelier for a Fictional Luxury Shirt Brand**  
 *Mumbai, India · Est. 2026*
 
----
+<br />
 
-*22 Stitches Per Inch · Giza 87 & Sea Island Cottons · Australian Mother-of-Pearl*
+![Concept Demo](https://img.shields.io/badge/STATUS-CONCEPT%20DEMO-0B3D2E?style=for-the-badge&labelColor=081F17&color=D8BA84)
+![React](https://img.shields.io/badge/REACT-19-0B3D2E?style=for-the-badge&logo=react&logoColor=D8BA84)
+![Vite](https://img.shields.io/badge/VITE-8-0B3D2E?style=for-the-badge&logo=vite&logoColor=D8BA84)
+![Oxlint](https://img.shields.io/badge/OXLINT-CHECKED-0B3D2E?style=for-the-badge&labelColor=081F17)
+
+<br />
+
+*22 Stitches Per Inch · Giza 87 & Sea Island Cottons · 4mm Australian Mother-of-Pearl*
 
 </div>
 
-## The Concept
+---
 
-**TaGo** is a **demo storefront and digital atelier** built for a fictional luxury men's shirt brand founded by Tanmay Chouhan. Rather than a conventional e-commerce template, it is designed as an editorial lookbook and bespoke tailoring experience—pairing deep emerald and champagne-gold palettes with fluid motion, interactive garment previews, and a dedicated customizer suite.
-
-> **Note:** This is a front-end **demonstration project**. All products, pricing (`₹`), promo codes, and checkout flows are simulated client-side for showcase purposes.
+> [!NOTE]
+> **Demo Brand Notice**  
+> **TaGo** is a **purely conceptual demo website** created to showcase a luxury men's shirt brand experience. All garments, pricing (`₹`), customer testimonials, promo privileges, and checkout steps are simulated client-side—no real orders or payments are processed.
 
 ---
 
-## Inside the Atelier
+## The Atelier Experience
 
-- **Editorial Collection Gallery** — Large-format product cards featuring live fabric swatch switching, thread-count badges, quick-add size pickers, wishlist saving, and detailed specification modals.
-- **Patron Bestsellers** — Ranked signature silhouettes (*The Envoy*, and curated house favorites) with interactive colorways and direct bag actions.
-- **Dedicated Bespoke Studio (`#studio`)** — A full-screen customization suite where patrons can configure shirt silhouettes, fabrics, and tailoring details in real time.
-- **Craftsmanship Hallmarks** — Interactive architectural breakdowns of single-needle French seams, 4mm Australian mother-of-pearl buttons, and three-layer collar construction.
-- **Adaptive Navigation & Scroll Spy** — A section-aware top bar that shifts between dark and light luxury themes as you move through the house, paired with a floating section navigator.
-- **Simulated Bag, Wishlist & VIP Register** — Persistent `localStorage` cart and wishlist state, slide-over bag drawer, modal checkout flow, and promo codes (`WELCOME10`, `TAGO10`, `BESPOKE10`, `LUXURY20`).
+Built to feel like a private Savile Row / Mumbai bespoke fitting rather than a standard storefront, TaGo blends deep emerald surfaces, champagne-gold accents, and fluid motion into an editorial shopping journey:
 
----
-
-## Palette & Typography
-
-| Element | Signature |
-| :--- | :--- |
-| **House Emerald** | `#0B3D2E` / `#081F17` |
-| **Champagne Gold** | `#D8BA84` / `#C5A880` |
-| **Atelier Cream** | `#F9F7F4` |
-| **Display & Editorial Serif** | *Playfair Display* & *Cormorant Garamond* |
-| **Clean Sans** | *Jost* |
+- **Editorial Collection Gallery** — Large-format lookbook cards with live fabric swatch switching, thread-count badges, quick-add size pickers, wishlist saving, and full-spec modals.
+- **Patron Bestsellers** — Ranked house silhouettes (*The Envoy* and signature favorites) with instant colorway and size selection.
+- **Bespoke Design Studio (`#studio`)** — A dedicated interactive customizer suite to configure shirt silhouettes, fabrics, and tailoring details in real time.
+- **Master Craftsmanship Hallmarks** — Interactive architectural breakdowns of single-needle French seams, 4mm Mother-of-Pearl buttons, and 3-layer collar construction.
+- **Theme-Adaptive Navigation** — A scroll-aware top bar that transitions seamlessly between dark emerald and ivory themes as you move through each chapter, alongside a floating section navigator.
+- **Simulated Bag & VIP Privileges** — Persistent `localStorage` cart and wishlist, slide-over bag drawer, modal checkout flow, and interactive promo codes (`WELCOME10`, `TAGO10`, `BESPOKE10`, `LUXURY20`).
 
 ---
 
-## Architecture
+## Design Language
+
+| Token | Value | Role |
+| :--- | :--- | :--- |
+| **House Emerald** | `#0B3D2E` / `#081F17` | Primary atelier canvas & dark-mode chapters |
+| **Champagne Gold** | `#D8BA84` / `#C5A880` | Luxury accents, borders & privilege highlights |
+| **Atelier Cream** | `#F9F7F4` | Editorial gallery & light-mode contrast |
+| **Display Serif** | *Playfair Display* & *Cormorant Garamond* | Headlines, prices & patron quotes |
+| **Modern Sans** | *Jost* | Micro-labels, specs & navigation |
+
+---
+
+## Project Blueprint
 
 ```text
 src/
@@ -59,21 +70,17 @@ src/
 
 ---
 
-## Getting Started
-
-Built with **React 19** and **Vite 8**.
+## Run Locally
 
 ```bash
-# Install dependencies
+# 1. Install dependencies
 npm install
 
-# Start the development server
+# 2. Launch the local atelier dev server
 npm run dev
 
-# Lint the codebase
+# 3. Lint & build for production
 npm run lint
-
-# Build for production
 npm run build
 ```
 
@@ -81,6 +88,6 @@ npm run build
 
 <div align="center">
 
-*Tailored in code. Built as a showcase of modern luxury digital craft.*
+*TaGo — Tailored in code. Crafted purely as a luxury brand demo.*
 
 </div>
