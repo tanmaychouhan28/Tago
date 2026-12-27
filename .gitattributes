@@ -1,0 +1,5 @@
+# Ensure GitHub Linguist accurately detects React/JS and CSS
+*.jsx linguist-detectable=true linguist-language=JavaScript
+*.js linguist-detectable=true linguist-language=JavaScript
+*.css linguist-detectable=true linguist-language=CSS
+*.html linguist-detectable=true
