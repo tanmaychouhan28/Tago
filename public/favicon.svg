@@ -1,0 +1,21 @@
+<svg viewBox="0 0 100 112" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="fav-gold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F7E7C4" />
+      <stop offset="30%" stop-color="#DEBE84" />
+      <stop offset="70%" stop-color="#C49B58" />
+      <stop offset="100%" stop-color="#8C6628" />
+    </linearGradient>
+  </defs>
+  <path d="M50 4 C70 4, 86 10, 88 26 C88 54, 78 82, 50 104 C22 82, 12 54, 12 26 C14 10, 30 4, 50 4 Z" fill="#0B3D2E" stroke="url(#fav-gold)" stroke-width="4" stroke-linejoin="round" />
+  {/* Left Collar */}
+  <path d="M50 25 L25 38 L36 54 L45 42 Z" fill="url(#fav-gold)" />
+  {/* Right Collar */}
+  <path d="M50 25 L75 38 L64 54 L55 42 Z" fill="url(#fav-gold)" />
+  {/* Placket */}
+  <path d="M46 38 L54 38 L53 84 C53 86, 56 88, 60 89 L60 91 L40 91 L40 89 C44 88, 47 86, 47 84 Z" fill="url(#fav-gold)" />
+  {/* Buttons */}
+  <circle cx="50" cy="46" r="3" fill="#FFFFFF" />
+  <circle cx="50" cy="62" r="3" fill="#FFFFFF" />
+  <circle cx="50" cy="76" r="2.8" fill="#FFFFFF" />
+</svg>
